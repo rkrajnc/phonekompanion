@@ -8,7 +8,7 @@ SPDX-License-Identifier: CC0-1.0
 
 # Phone Kompanion
 
-<p class="tagline">Phone calls, the phone's screen, apps and camera, and SMS on the KDE Plasma desktop.</p>
+<p class="tagline">Phone calls, the phone's screen, apps and camera, SMS and files on the KDE Plasma desktop.</p>
 
 ![A phone's page, and the dialer searching the contacts](images/screenshot-dialer.png)
 
@@ -18,10 +18,12 @@ and adds what KDE Connect does not do by itself:
 - **Calls over Bluetooth**: answer, make and hang up phone calls on the computer, with the call
   audio on the computer's speakers and microphone.
 - **Messages**: read and send SMS in the same window.
-- **Files**: open the phone's storage in the file manager, as KDE Connect's "Browse this device".
 - **The phone's screen and apps**: mirror the phone's screen, or open a single phone app in its
   own window, with [scrcpy](https://github.com/Genymobile/scrcpy).
 - **The phone's camera**: show it in a window, or use it as a webcam in video calls.
+
+It also opens the phone's files in the file manager, as KDE Connect's "Browse this device" does,
+from the phone's page, the tray icon, KRunner and the command line.
 
 It runs next to the KDE Connect from your distribution; there is nothing to replace.
 

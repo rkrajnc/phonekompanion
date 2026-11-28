@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC0-1.0
 
 [![build result](https://build.opensuse.org/projects/home:rkrajnc11/packages/phonekompanion/badge.svg?type=default)](https://build.opensuse.org/package/show/home:rkrajnc11/phonekompanion)
 
-Phone calls over Bluetooth, the phone's screen, apps and camera, and SMS on the KDE Plasma
+Phone calls over Bluetooth, the phone's screen, apps and camera, SMS and files on the KDE Plasma
 desktop, as a companion to [KDE Connect](https://kdeconnect.kde.org/).
 
 ![A phone's page, and the dialer searching the contacts](doc/screenshot-dialer.png)
@@ -57,6 +57,8 @@ over Wireless debugging
 - For mirroring, apps and the camera: `scrcpy` and `adb` (android-tools), and Wireless debugging
   turned on in the phone's Developer options
 - For the webcam: the `v4l2loopback` kernel module
+- For the files: KDE Connect's Filesystem expose plugin, turned on for the computer in the KDE
+  Connect app on the phone
 
 Phone Kompanion is developed and tested on openSUSE Tumbleweed with a OnePlus phone.
 
@@ -88,6 +90,7 @@ On Fedora, scrcpy comes from COPR; on Debian 13, from trixie-backports.
 ```
 phonekompanion-cli --list-phones
 phonekompanion-cli --call "Ana"               # or a number
+phonekompanion-cli --browse
 phonekompanion-cli --mirror
 phonekompanion-cli --list-apps
 phonekompanion-cli --open-app org.example.app
@@ -134,7 +137,8 @@ Packaging for the openSUSE Build Service, for openSUSE, Fedora, Debian and Ubunt
 `phonekompaniond` is a background service with the tray icon, the KRunner runner and the
 notifications. It follows KDE Connect over D-Bus for the phones, their names and whether they are
 reachable, and offers its own D-Bus API at `io.github.rkrajnc.phonekompaniond`. Calls go through
-PipeWire's telephony API and BlueZ, and mirroring through scrcpy and adb. The window
+PipeWire's telephony API and BlueZ, mirroring through scrcpy and adb, and browsing the files
+through KDE Connect's SFTP plugin. The window
 `phonekompanion` and `phonekompanion-cli` are clients of that service, and the SMS pages talk to
 KDE Connect directly.
 
