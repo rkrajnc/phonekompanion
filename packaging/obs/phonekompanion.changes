@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sat Nov 28 23:13:17 UTC 2026 - Rok Krajnc <rok.krajnc@gmail.com>
+
+- Update to version 0.2.0:
+  * Browse Files opens the phone's storage in the file manager,
+    through KDE Connect's SFTP plugin, from the phone's page, the
+    tray menu, KRunner ("phone files") and phonekompanion-cli
+    --browse
+
+-------------------------------------------------------------------
 Fri Oct 30 17:49:25 UTC 2026 - Rok Krajnc <rok.krajnc@gmail.com>
 
 - Update to version 0.1.3:
