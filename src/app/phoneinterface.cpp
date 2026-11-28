@@ -28,6 +28,16 @@ bool PhoneInterface::messagesAvailable() const
     return status(QStringLiteral("messagesAvailable")).toBool();
 }
 
+bool PhoneInterface::filesAvailable() const
+{
+    return status(QStringLiteral("filesAvailable")).toBool();
+}
+
+void PhoneInterface::browseFiles()
+{
+    callAction(QStringLiteral("browseFiles"));
+}
+
 bool PhoneInterface::callsConnected() const
 {
     return status(QStringLiteral("callsConnected")).toBool();

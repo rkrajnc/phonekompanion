@@ -25,6 +25,7 @@ SPDX-License-Identifier: CC0-1.0
       <li>Phone calls over Bluetooth: answer, decline and make calls with the call audio on the computer, with a dialer, call notifications and the contacts KDE Connect syncs</li>
       <li>The phone's screen, its apps and its camera in windows on the computer, with scrcpy and Wireless debugging; apps can be added to the application menu, and the camera can be used as a webcam</li>
       <li>The SMS conversations KDE Connect syncs, in the same window</li>
+      <li>The phone's storage in the file manager, through KDE Connect</li>
       <li>Entries in the system tray and in KRunner, a command line tool, and tel: and sms: links</li>
     </ul>
   </description>

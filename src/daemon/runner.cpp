@@ -85,7 +85,7 @@ RemoteActions Runner::Actions()
 
 namespace
 {
-// Match ids are "<phone id>\n<kind>\n<argument>", with kind screen, camera, app (argument the
+// Match ids are "<phone id>\n<kind>\n<argument>", with kind screen, camera, files, app (argument the
 // package) or call (argument the number); with several phones, the phone's name is in the subtext
 RemoteMatch makeMatch(const Phone *phone, int phoneCount, const QString &kind, const QString &argument, const QString &text, double relevance, int category)
 {
@@ -98,7 +98,9 @@ RemoteMatch makeMatch(const Phone *phone, int phoneCount, const QString &kind, c
         match.iconName = QStringLiteral("call-start");
         match.properties.insert(QStringLiteral("subtext"), phoneCount > 1 ? i18n("%1 via %2", argument, phone->name()) : argument);
     } else {
-        match.iconName = kind == QLatin1String("camera") ? QStringLiteral("camera-photo") : QStringLiteral("smartphone");
+        match.iconName = kind == QLatin1String("camera") ? QStringLiteral("camera-photo")
+            : kind == QLatin1String("files")             ? QStringLiteral("document-open-folder")
+                                                         : QStringLiteral("smartphone");
         if (phoneCount > 1) {
             match.properties.insert(QStringLiteral("subtext"), phone->name());
         }
@@ -138,6 +140,8 @@ RemoteMatches Runner::Match(const QString &query)
             addMatch(phone, QStringLiteral("screen"), QString(), i18nc("@action", "Mirror phone screen"), 1, 100);
         } else if (rest.compare(QLatin1String("camera"), Qt::CaseInsensitive) == 0) {
             addMatch(phone, QStringLiteral("camera"), QString(), i18nc("@action", "Show phone camera"), 1, 100);
+        } else if (rest.compare(QLatin1String("files"), Qt::CaseInsensitive) == 0 && phone->filesAvailable()) {
+            addMatch(phone, QStringLiteral("files"), QString(), i18nc("@action", "Browse phone files"), 1, 100);
         }
 
         // Exact names first, then names starting with the text, then the rest; KRunner's categories Highest, High and Moderate
@@ -221,6 +225,9 @@ void Runner::Run(const QString &matchId, const QString &actionId)
             phone->notifyError(scrcpy->mirrorScreen());
         } else if (kind == QLatin1String("camera")) {
             phone->notifyError(scrcpy->showCamera(QString()));
+        } else if (kind == QLatin1String("files")) {
+            // Shows its error itself, once KDE Connect tried to mount the storage
+            phone->browseFiles();
         } else {
             phone->notifyError(scrcpy->openApp(argument));
         }

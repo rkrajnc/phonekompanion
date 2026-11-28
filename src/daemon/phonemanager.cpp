@@ -96,7 +96,7 @@ void PhoneManager::refresh()
             continue;
         }
 
-        // E.g. kdeconnect_sms for the SMS conversations; left out on failure, so the phone keeps what it knew
+        // E.g. kdeconnect_sms for the SMS conversations, kdeconnect_sftp for the files; left out on failure, so the phone keeps what it knew
         if (properties.value(QStringLiteral("isReachable")).toBool()) {
             if (const std::optional<QStringList> plugins = m_kdeConnect->loadedPlugins(id)) {
                 properties.insert(QStringLiteral("loadedPlugins"), *plugins);
@@ -110,6 +110,7 @@ void PhoneManager::refresh()
             phone = new Phone(id, this);
             phone->setScrcpy(new Scrcpy(phone, m_adb));
             phone->setCalls(new Calls(phone, m_bluetooth));
+            phone->setKdeConnect(m_kdeConnect);
             // For the phone's callsConnected
             connect(phone->calls(), &Calls::gatewayConnectedChanged, this, &PhoneManager::phonesChanged);
             changed = true;

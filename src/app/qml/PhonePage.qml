@@ -121,6 +121,7 @@ Kirigami.ScrollablePage {
         id: phone
         phoneId: page.phoneId
         onStatusChanged: page.openWantedSubpage()
+        onError: message => applicationWindow().showPassiveNotification(message)
     }
 
     ScrcpyInterface {
@@ -238,6 +239,27 @@ Kirigami.ScrollablePage {
             }
             enabled: phone.messagesAvailable
             onClicked: page.openMessages("", "")
+        }
+
+        Kirigami.ListSectionHeader {
+            Layout.fillWidth: true
+            text: i18n("Files")
+        }
+
+        KD.SubtitleDelegate {
+            Layout.fillWidth: true
+            icon.name: "document-open-folder"
+            text: i18n("Browse Files")
+            subtitle: {
+                if (phone.filesAvailable) {
+                    return i18n("Open the phone's storage in the file manager through KDE Connect");
+                } else if (phone.reachable) {
+                    return i18n("Needs the Filesystem expose plugin turned on in KDE Connect");
+                }
+                return i18n("Needs the phone connected to KDE Connect");
+            }
+            enabled: phone.filesAvailable
+            onClicked: phone.browseFiles()
         }
 
         Kirigami.ListSectionHeader {

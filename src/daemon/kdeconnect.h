@@ -9,6 +9,7 @@
 #include <QObject>
 #include <QVariantMap>
 
+#include <functional>
 #include <optional>
 
 class QDBusMessage;
@@ -37,6 +38,12 @@ public:
      * KDE Connect did not answer
      */
     std::optional<QStringList> loadedPlugins(const QString &id) const;
+    /**
+     * Mounts the device's storage with the SFTP plugin and opens it in the file manager, as
+     * KDE Connect's "Browse this device"; calls done with the error, or an empty one, unless
+     * context is gone
+     */
+    void startBrowsing(const QString &id, QObject *context, const std::function<void(const QString &)> &done) const;
 
 Q_SIGNALS:
     /**

@@ -18,6 +18,7 @@ and adds what KDE Connect does not do by itself:
 - **Calls over Bluetooth**: answer, make and hang up phone calls on the computer, with the call
   audio on the computer's speakers and microphone.
 - **Messages**: read and send SMS in the same window.
+- **Files**: open the phone's storage in the file manager, as KDE Connect's "Browse this device".
 - **The phone's screen and apps**: mirror the phone's screen, or open a single phone app in its
   own window, with [scrcpy](https://github.com/Genymobile/scrcpy).
 - **The phone's camera**: show it in a window, or use it as a webcam in video calls.
@@ -126,6 +127,17 @@ Pick one to read it and reply; **+** starts a new conversation. You can attach i
 These are KDE Connect's own SMS pages, built into the window, so they work the same as in KDE
 Connect's SMS app.
 
+## Files
+
+**Browse Files** on the phone's page opens the phone's storage in the file manager, where you can
+copy files to and from the phone. This is KDE Connect's "Browse this device": KDE Connect mounts
+the storage over SFTP, so it works whenever KDE Connect reaches the phone, without Wireless
+debugging.
+
+It needs the **Filesystem expose** plugin turned on for the computer in the KDE Connect app on the
+phone, which asks for access to the phone's files the first time. Until then, **Browse Files** says
+it needs the plugin.
+
 ## Screen mirroring and apps
 
 Mirroring uses scrcpy over the phone's **Wireless debugging**, so the phone and the computer need
@@ -201,7 +213,7 @@ While the webcam is on, a notification says so, with **Stop**.
 
 ### Tray icon
 
-The tray icon's menu has each connected phone's calls, messages, mirroring and camera. During a
+The tray icon's menu has each connected phone's calls, messages, files, mirroring and camera. During a
 call it also has **Hang Up** and **Mute Microphone**. Clicking the icon opens the window.
 
 ![The tray icon menu during a call](images/tray-menu.png)
@@ -215,6 +227,7 @@ call it also has **Hang Up** and **Mute Microphone**. Clicking the icon opens th
 | `phone signal` | Open the phone's Signal app in a window |
 | `phone screen` | Mirror the phone's screen |
 | `phone camera` | Show the phone's camera |
+| `phone files` | Open the phone's files in the file manager |
 
 ![KRunner calling a contact](images/krunner.png)
 
@@ -235,6 +248,7 @@ xdg-mime default io.github.rkrajnc.phonekompanion.messages.desktop x-scheme-hand
 ```
 phonekompanion-cli --list-phones
 phonekompanion-cli --call "Ana"               # or a number
+phonekompanion-cli --browse
 phonekompanion-cli --mirror
 phonekompanion-cli --list-apps
 phonekompanion-cli --open-app org.example.app
@@ -265,6 +279,11 @@ each other. Guest Wi-Fi networks often don't.
 
 **Mirroring says scrcpy or adb is not installed.**
 Install `scrcpy` and `android-tools`. On openSUSE, also run `sudo scrcpy-update-server` once.
+
+**Browse Files says it needs the Filesystem expose plugin, or opening the files fails.**
+In the KDE Connect app on the phone, open the computer's plugin settings, turn on **Filesystem
+expose** and allow access to the files. On the computer, the **Filesystem expose** plugin must also
+be on in the KDE Connect settings for the phone.
 
 **Each call shows two notifications.**
 One is from KDE Connect. Turn off its call notifications, see [Call settings](#call-settings).

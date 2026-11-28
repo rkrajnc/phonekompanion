@@ -15,5 +15,5 @@ X-Plasma-API=DBus
 X-Plasma-DBusRunner-Service=io.github.rkrajnc.phonekompaniond
 X-Plasma-DBusRunner-Path=/runner
 X-Plasma-Runner-Match-Regex=(?i)^(phone|call)\s
-X-Plasma-Runner-Syntaxes=phone :q:;phone screen;phone camera;call :q:
-X-Plasma-Runner-Syntax-Descriptions=Opens the phone app :q: in a window;Shows the phone's screen in a window;Shows the phone's camera in a window;Calls the contact or phone number :q: from this computer
+X-Plasma-Runner-Syntaxes=phone :q:;phone screen;phone camera;phone files;call :q:
+X-Plasma-Runner-Syntax-Descriptions=Opens the phone app :q: in a window;Shows the phone's screen in a window;Shows the phone's camera in a window;Opens the phone's files in the file manager;Calls the contact or phone number :q: from this computer

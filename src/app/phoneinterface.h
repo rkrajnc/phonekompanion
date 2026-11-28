@@ -21,6 +21,8 @@ class PhoneInterface : public PhoneFeature
     Q_PROPERTY(bool callsConnected READ callsConnected NOTIFY statusChanged)
     // KDE Connect's SMS plugin is loaded for the phone
     Q_PROPERTY(bool messagesAvailable READ messagesAvailable NOTIFY statusChanged)
+    // KDE Connect's SFTP plugin is loaded for the phone, so its files can be browsed
+    Q_PROPERTY(bool filesAvailable READ filesAvailable NOTIFY statusChanged)
 
 public:
     explicit PhoneInterface(QObject *parent = nullptr);
@@ -29,4 +31,10 @@ public:
     bool isReachable() const;
     bool callsConnected() const;
     bool messagesAvailable() const;
+    bool filesAvailable() const;
+
+    /**
+     * Opens the phone's storage in the file manager, through KDE Connect; errors arrive as error()
+     */
+    Q_INVOKABLE void browseFiles();
 };

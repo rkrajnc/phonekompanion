@@ -148,6 +148,13 @@ void Tray::updateMenu()
                 return QString();
             });
         }
+        if (phone->filesAvailable()) {
+            // Errors come later, as a notification, once KDE Connect tried to mount the storage
+            addAction(QStringLiteral("document-open-folder"), i18n("Browse Files"), [phone] {
+                phone->browseFiles();
+                return QString();
+            });
+        }
         addAction(QStringLiteral("video-display"), i18n("Mirror Screen"), [scrcpy] {
             return scrcpy->mirrorScreen();
         });

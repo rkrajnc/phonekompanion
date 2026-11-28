@@ -38,9 +38,12 @@ over Wireless debugging
 - The conversations KDE Connect syncs, read and sent in the same window (KDE Connect's own SMS
   pages, built in)
 
+**Files**
+- Open the phone's storage in the file manager, as KDE Connect's "Browse this device"
+
 **Everywhere on the desktop**
-- A system tray icon with each phone's calls, messages, mirroring and camera
-- KRunner: `call <name or number>`, `phone <app>`, `phone screen`, `phone camera`
+- A system tray icon with each phone's calls, messages, files, mirroring and camera
+- KRunner: `call <name or number>`, `phone <app>`, `phone screen`, `phone camera`, `phone files`
 - `tel:` and `sms:` links open the dialer or the conversation, with the number and text filled in
 - `phonekompanion-cli` for scripts and shortcuts
 

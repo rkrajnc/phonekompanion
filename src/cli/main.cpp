@@ -162,8 +162,9 @@ int main(int argc, char *argv[])
     const QCommandLineOption cameraFacing(QStringLiteral("camera-facing"),
                                           i18n("Use this camera for --camera or --webcam, instead of the one in the settings"),
                                           QStringLiteral("back|front"));
+    const QCommandLineOption browse(QStringLiteral("browse"), i18n("Open the phone's files in the file manager, through KDE Connect"));
     const QCommandLineOption notifyOption(QStringLiteral("notify"), i18n("Also show errors as a desktop notification"));
-    parser.addOptions({listPhones, phoneOption, call, mirror, listApps, openApp, camera, webcam, stopWebcam, cameraFacing, notifyOption});
+    parser.addOptions({listPhones, phoneOption, call, browse, mirror, listApps, openApp, camera, webcam, stopWebcam, cameraFacing, notifyOption});
     aboutData.setupCommandLine(&parser);
     parser.process(app);
     aboutData.processCommandLine(&parser);
@@ -182,8 +183,8 @@ int main(int argc, char *argv[])
         return 0;
     }
 
-    const bool action = parser.isSet(call) || parser.isSet(mirror) || parser.isSet(listApps) || parser.isSet(openApp) || parser.isSet(camera)
-        || parser.isSet(webcam) || parser.isSet(stopWebcam);
+    const bool action = parser.isSet(call) || parser.isSet(browse) || parser.isSet(mirror) || parser.isSet(listApps) || parser.isSet(openApp)
+        || parser.isSet(camera) || parser.isSet(webcam) || parser.isSet(stopWebcam);
     if (!action) {
         parser.showHelp(1);
     }
@@ -195,6 +196,18 @@ int main(int argc, char *argv[])
     if (parser.isSet(call)) {
         QDBusInterface calls(PHONEKOMPANION_SERVICE, phonePath(phone->id) + QStringLiteral("/calls"), PHONEKOMPANION_CALLS_INTERFACE);
         const QDBusMessage reply = calls.call(QStringLiteral("dial"), parser.value(call));
+        const QString error = reply.type() == QDBusMessage::ErrorMessage ? reply.errorMessage() : reply.arguments().value(0).toString();
+        if (!error.isEmpty()) {
+            fail(phone->name, error);
+            return 1;
+        }
+        return 0;
+    }
+
+    if (parser.isSet(browse)) {
+        QDBusInterface phoneInterface(PHONEKOMPANION_SERVICE, phonePath(phone->id), PHONEKOMPANION_PHONE_INTERFACE);
+        // The daemon answers once KDE Connect has mounted the storage, or failed to
+        const QDBusMessage reply = phoneInterface.call(QStringLiteral("browseFiles"));
         const QString error = reply.type() == QDBusMessage::ErrorMessage ? reply.errorMessage() : reply.arguments().value(0).toString();
         if (!error.isEmpty()) {
             fail(phone->name, error);
