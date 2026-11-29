@@ -18,6 +18,10 @@ Kirigami.ScrollablePage {
     readonly property var settings: scrcpy.settings
     readonly property bool canPair: scrcpy.available && !scrcpy.pairing && !scrcpy.missingTools.includes("adb")
 
+    // The width the wrapped texts and messages ask of the form: their unwrapped width made the
+    // form's field column as wide as the page, so the labels pushed it past the edge
+    readonly property real textWidth: Kirigami.Units.gridUnit * 25
+
     title: i18n("Mirroring Settings")
 
     // The controls are set from the settings, not bound to them, so a click does not break a binding
@@ -67,6 +71,7 @@ Kirigami.ScrollablePage {
     Kirigami.FormLayout {
         Kirigami.InlineMessage {
             Layout.fillWidth: true
+            Layout.preferredWidth: page.textWidth
             visible: !page.scrcpy.available
             text: i18n("The status is shown while the Phone Kompanion service is running.")
         }
@@ -74,6 +79,7 @@ Kirigami.ScrollablePage {
         // Missing tools or no network; Wireless debugging below, with more help
         Kirigami.InlineMessage {
             Layout.fillWidth: true
+            Layout.preferredWidth: page.textWidth
             type: Kirigami.MessageType.Warning
             visible: page.scrcpy.missingTools.length > 0 || (page.scrcpy.available && !page.scrcpy.networkReachable)
             text: page.scrcpy.unavailableReason
@@ -81,12 +87,14 @@ Kirigami.ScrollablePage {
 
         Kirigami.InlineMessage {
             Layout.fillWidth: true
+            Layout.preferredWidth: page.textWidth
             visible: page.scrcpy.available && page.scrcpy.networkReachable && page.scrcpy.adbSerial === "" && !page.scrcpy.missingTools.includes("adb")
             text: adbDevice.currentValue ? i18n("The chosen adb device is not connected. Turn on Wireless debugging on the phone, or choose Automatic.") : i18n("Turn on Wireless debugging on the phone, in Developer options. For one-tap access, add its tile under Developer options, Quick settings developer tiles. If this computer is not paired with the phone yet, pair it below.")
         }
 
         Kirigami.InlineMessage {
             Layout.fillWidth: true
+            Layout.preferredWidth: page.textWidth
             type: Kirigami.MessageType.Positive
             visible: page.scrcpy.adbSerial !== ""
             text: i18n("Connected over adb as %1.", page.scrcpy.adbSerial)
@@ -125,6 +133,7 @@ Kirigami.ScrollablePage {
 
         QQC2.Label {
             Layout.fillWidth: true
+            Layout.preferredWidth: page.textWidth
             wrapMode: Text.Wrap
             text: i18n("Automatic uses the adb device with the phone's network address.")
         }
@@ -136,6 +145,7 @@ Kirigami.ScrollablePage {
 
         QQC2.Label {
             Layout.fillWidth: true
+            Layout.preferredWidth: page.textWidth
             wrapMode: Text.Wrap
             text: i18n("Needed once. On the phone, open Developer options, Wireless debugging, Pair device with QR code, and scan the code shown here.")
         }
@@ -188,6 +198,7 @@ Kirigami.ScrollablePage {
 
         QQC2.Label {
             Layout.fillWidth: true
+            Layout.preferredWidth: page.textWidth
             wrapMode: Text.Wrap
             text: i18n("Or use Pair device with pairing code on the phone, and enter what it shows.")
         }
@@ -217,6 +228,7 @@ Kirigami.ScrollablePage {
         Kirigami.InlineMessage {
             id: pairResult
             Layout.fillWidth: true
+            Layout.preferredWidth: page.textWidth
             visible: false
         }
 
@@ -287,6 +299,7 @@ Kirigami.ScrollablePage {
 
         QQC2.Label {
             Layout.fillWidth: true
+            Layout.preferredWidth: page.textWidth
             wrapMode: Text.Wrap
             text: i18n("Turns the camera picture upright. Apps showing the webcam need to open it again after a change.")
         }
@@ -294,6 +307,7 @@ Kirigami.ScrollablePage {
         QQC2.Label {
             Kirigami.FormData.label: i18n("Webcam:")
             Layout.fillWidth: true
+            Layout.preferredWidth: page.textWidth
             wrapMode: Text.Wrap
             text: {
                 if (!page.scrcpy.available) {
@@ -339,6 +353,7 @@ Kirigami.ScrollablePage {
 
         QQC2.Label {
             Layout.fillWidth: true
+            Layout.preferredWidth: page.textWidth
             wrapMode: Text.Wrap
             text: i18n("Apps open on a virtual display of the phone. Like the phone screen, apps look as on the phone and the window scales them. Resizable, the display follows the window's size, and a higher density makes text and buttons larger.")
         }
@@ -352,6 +367,7 @@ Kirigami.ScrollablePage {
 
         QQC2.Label {
             Layout.fillWidth: true
+            Layout.preferredWidth: page.textWidth
             wrapMode: Text.Wrap
             text: i18n("Used for the screen and app windows, not for the camera.")
         }

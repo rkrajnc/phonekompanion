@@ -18,6 +18,10 @@ Kirigami.ScrollablePage {
     // Changes only with the phones, not with every call state, so the combo box is not rebuilt meanwhile
     readonly property string phonesState: JSON.stringify([calls.pairedPhones, calls.connectedPhones])
 
+    // The width the wrapped texts and messages ask of the form: their unwrapped width made the
+    // form's field column as wide as the page, so the labels pushed it past the edge
+    readonly property real textWidth: Kirigami.Units.gridUnit * 25
+
     title: i18n("Call Settings")
 
     // The controls are set from the settings, not bound to them, so a click does not break a binding
@@ -36,12 +40,14 @@ Kirigami.ScrollablePage {
     Kirigami.FormLayout {
         Kirigami.InlineMessage {
             Layout.fillWidth: true
+            Layout.preferredWidth: page.textWidth
             visible: !page.calls.available
             text: i18n("The Bluetooth phones are listed while the Phone Kompanion service is running.")
         }
 
         Kirigami.InlineMessage {
             Layout.fillWidth: true
+            Layout.preferredWidth: page.textWidth
             type: Kirigami.MessageType.Warning
             visible: page.calls.available && !page.calls.telephonyAvailable
             text: i18n("Calls over Bluetooth need PipeWire with telephony support (org.pipewire.Telephony), which is not running.")
@@ -81,6 +87,7 @@ Kirigami.ScrollablePage {
 
         QQC2.Label {
             Layout.fillWidth: true
+            Layout.preferredWidth: page.textWidth
             wrapMode: Text.Wrap
             text: i18n("Automatic uses the paired Bluetooth phone with the same name as the phone in KDE Connect, or else the only connected one if you have only one phone.")
         }
@@ -93,6 +100,7 @@ Kirigami.ScrollablePage {
 
         QQC2.Label {
             Layout.fillWidth: true
+            Layout.preferredWidth: page.textWidth
             wrapMode: Text.Wrap
             text: i18n("When off, this computer only shows incoming and missed calls, and call audio stays on the phone.")
         }
@@ -106,6 +114,7 @@ Kirigami.ScrollablePage {
 
         QQC2.Label {
             Layout.fillWidth: true
+            Layout.preferredWidth: page.textWidth
             wrapMode: Text.Wrap
             text: i18n("Connects the phone over Bluetooth when it becomes reachable through KDE Connect.")
         }
@@ -117,6 +126,7 @@ Kirigami.ScrollablePage {
 
         QQC2.Label {
             Layout.fillWidth: true
+            Layout.preferredWidth: page.textWidth
             wrapMode: Text.Wrap
             text: i18n("KDE Connect also shows incoming and missed calls. To see each call once, turn off KDE Connect's \"Incoming call\" and \"Missed call\" notifications.")
         }
