@@ -29,8 +29,9 @@ until it is done. It needs `python3-dbus-python`, `python3-gobject` with AT-SPI 
   shadow. The image is scaled down to a scale of 1, as the others are.
 - **Scenes**: `STANDIN_SCENE=in-call` gives a call with Ana Novak, `pairing` a phone not yet
   connected over adb. Pages the command line does not open are reached by pressing their
-  buttons over AT-SPI: `PRESS='"Pair…" "Show QR Code"'` (`press.py`; `atspi-tree.py` lists
-  the names). `AGAIN` starts the app a second time with other arguments once the window is up.
+  buttons over AT-SPI: `PRESS='"Pair…" "Show QR Code"'`, or `"Settings@2"` for the second
+  control of that name (`press.py`; `atspi-tree.py` lists the names). `AGAIN` starts the app
+  a second time with other arguments once the window is up.
 - **Files** (`files.sh`): Dolphin, with its own configuration, in made-up folders. A Places
   entry "OnePlus 13" points at them, so the breadcrumb reads as with KDE Connect's
   `kdeconnect://` place. The Devices and Remote groups of Places are hidden, so the computer's
@@ -41,10 +42,3 @@ until it is done. It needs `python3-dbus-python`, `python3-gobject` with AT-SPI 
 
 `messages.png`, `call-notification.png` and `krunner.png` are older mockups, not made here:
 the conversations come from KDE Connect, and the notification and KRunner live in plasmashell.
-
-## Known quirks
-
-- `--apps` on the first start leaves the window on the phone's page, so `open-app` starts the
-  app a second time with `--apps`.
-- The Mirroring Settings page is wider than its column, so `mirroring-settings` shows its right
-  edge cut off.

@@ -34,8 +34,7 @@ for name in ${@:-$ALL}; do
         STANDIN_SCENE=in-call "$S/shoot.sh" "$out" 1100 700 "$APP" --dialer
         ;;
     open-app)
-        # --apps opens the apps only once the window is up, see the README
-        AGAIN="--phone $ID --apps" SHOOT_DELAY=6 "$S/shoot.sh" "$out" 1100 700 "$APP" --phone $ID
+        "$S/shoot.sh" "$out" 1100 700 "$APP" --phone $ID --apps
         ;;
     mirroring-settings)
         STANDIN_SCENE=pairing PRESS='"Pair…" "Show QR Code"' SHOOT_DELAY=9 \

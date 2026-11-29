@@ -3,7 +3,8 @@
 # SPDX-License-Identifier: CC0-1.0
 #
 # press.py <name>...: presses the app's visible controls with these names in turn, through
-# AT-SPI, waiting for each to show up; for pages the command line does not open
+# AT-SPI, waiting for each to show up; for pages the command line does not open. "name@2"
+# presses the second control of that name, in the order of the accessibility tree.
 import sys
 import time
 import gi
@@ -18,20 +19,24 @@ def press_index(node):
     return names.index("Press") if "Press" in names else -1
 
 
-def find(node, name, depth=0):
+def find_all(node, name, found, depth=0):
     if node is None or depth > 60:
-        return None
+        return found
     try:
         if node.get_name() == name and press_index(node) >= 0 \
                 and node.get_state_set().contains(Atspi.StateType.SHOWING):
-            return node
+            found.append(node)
         for i in range(node.get_child_count()):
-            found = find(node.get_child_at_index(i), name, depth + 1)
-            if found:
-                return found
+            find_all(node.get_child_at_index(i), name, found, depth + 1)
     except gi.repository.GLib.Error:
         pass
-    return None
+    return found
+
+
+def find(node, spec):
+    name, _, nth = spec.rpartition("@") if "@" in spec and spec.rpartition("@")[2].isdigit() else (spec, "", "1")
+    found = find_all(node, name, [])
+    return found[int(nth) - 1] if len(found) >= int(nth) else None
 
 
 def app():

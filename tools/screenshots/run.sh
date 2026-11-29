@@ -21,7 +21,7 @@ if [ -n "$PRESS" ]; then
     (sleep 3; eval "python3 \"$S/press.py\" $PRESS") &
 fi
 # AGAIN: arguments for a second start of the program once the window is up, which the first
-# instance takes, e.g. --apps, which does not open the apps when the window starts (see README)
+# instance takes, e.g. to open another page in the running window
 if [ -n "$AGAIN" ]; then
     (sleep 3; eval "\"$1\" $AGAIN") &
 fi
