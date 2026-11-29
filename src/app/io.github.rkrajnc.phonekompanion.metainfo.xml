@@ -59,6 +59,11 @@ SPDX-License-Identifier: CC0-1.0
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.2.2" date="2026-11-29">
+      <description>
+        <p>Mirroring and the camera say when scrcpy-server does not match scrcpy, and how to install the matching one.</p>
+      </description>
+    </release>
     <release version="0.2.1" date="2026-11-29">
       <description>
         <p>--apps and the tray menu's Open App open the apps also when the window starts.</p>

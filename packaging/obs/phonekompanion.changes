@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sun Nov 29 08:14:24 UTC 2026 - Rok Krajnc <rok.krajnc@gmail.com>
+
+- Update to version 0.2.2:
+  * Mirroring and the camera say when scrcpy-server is of another
+    version than scrcpy, e.g. after a scrcpy update, and how to
+    install the matching one, instead of failing with "Server
+    connection failed"
+  * New build dependency: KF6 Archive
+
+-------------------------------------------------------------------
 Sun Nov 29 07:50:06 UTC 2026 - Rok Krajnc <rok.krajnc@gmail.com>
 
 - Update to version 0.2.1:
