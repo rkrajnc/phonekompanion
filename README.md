@@ -39,13 +39,39 @@ over Wireless debugging
   pages, built in)
 
 **Files**
-- Open the phone's storage in the file manager, as KDE Connect's "Browse this device"
+- Open the phone's storage in the file manager and copy files to and from the phone, as KDE
+  Connect's "Browse this device"
+- From the phone's page, the tray menu, KRunner (`phone files`) and `phonekompanion-cli --browse`
+- Over KDE Connect's own connection, so it works without Wireless debugging
 
 **Everywhere on the desktop**
 - A system tray icon with each phone's calls, messages, files, mirroring and camera
 - KRunner: `call <name or number>`, `phone <app>`, `phone screen`, `phone camera`, `phone files`
 - `tel:` and `sms:` links open the dialer or the conversation, with the number and text filled in
 - `phonekompanion-cli` for scripts and shortcuts
+
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="doc/screenshot-phone.png" alt="A phone's page with everything Phone Kompanion does with it"></td>
+    <td><img src="docs/images/files.png" alt="The phone's storage in Dolphin, through KDE Connect"></td>
+  </tr>
+  <tr>
+    <td align="center">A phone's page</td>
+    <td align="center">The phone's files in Dolphin</td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/open-app.png" alt="The phone's apps, to open one in its own window"></td>
+    <td><img src="docs/images/mirroring-settings.png" alt="Pairing Wireless debugging with a QR code"></td>
+  </tr>
+  <tr>
+    <td align="center">Opening a phone app in its own window</td>
+    <td align="center">Pairing for mirroring with a QR code</td>
+  </tr>
+</table>
+
+The screenshots show a made-up phone; [tools/screenshots](tools/screenshots) makes them.
 
 ## Requirements
 
@@ -138,9 +164,8 @@ Packaging for the openSUSE Build Service, for openSUSE, Fedora, Debian and Ubunt
 notifications. It follows KDE Connect over D-Bus for the phones, their names and whether they are
 reachable, and offers its own D-Bus API at `io.github.rkrajnc.phonekompaniond`. Calls go through
 PipeWire's telephony API and BlueZ, mirroring through scrcpy and adb, and browsing the files
-through KDE Connect's SFTP plugin. The window
-`phonekompanion` and `phonekompanion-cli` are clients of that service, and the SMS pages talk to
-KDE Connect directly.
+through KDE Connect's SFTP plugin. The window `phonekompanion` and `phonekompanion-cli` are
+clients of that service, and the SMS pages talk to KDE Connect directly.
 
 ## License
 
