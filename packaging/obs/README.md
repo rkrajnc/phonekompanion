@@ -71,8 +71,10 @@ After changing the configuration, start the builds again with `osc rebuild`.
 Raise `project(... VERSION)` in `CMakeLists.txt` and the release in the AppStream file. In
 `packaging/obs`, set the new tag in the `_service`'s `revision` and add an entry with
 `osc vc phonekompanion.changes`. Commit, tag and push `v<version>`, copy `_service` and
-`phonekompanion.changes` into the osc checkout and `osc commit` there. OBS fetches the tag and sets the version in the spec, the `.dsc`
-and `debian.changelog` itself; the versions in those files here stay as they are.
+`phonekompanion.changes` into the osc checkout, also the spec, the `.dsc` and the `debian.*` files
+when they changed (e.g. for a new dependency), and `osc commit` there. OBS fetches the tag and sets
+the version in the spec, the `.dsc` and `debian.changelog` itself; the versions in those files here
+stay as they are.
 
 ## Checking a build locally
 
