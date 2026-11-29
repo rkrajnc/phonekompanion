@@ -59,6 +59,12 @@ SPDX-License-Identifier: CC0-1.0
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.2.1" date="2026-11-29">
+      <description>
+        <p>--apps and the tray menu's Open App open the apps also when the window starts.</p>
+        <p>The call and mirroring settings fit their page.</p>
+      </description>
+    </release>
     <release version="0.2.0" date="2026-11-29">
       <description>
         <p>Browse Files opens the phone's storage in the file manager, through KDE Connect.</p>

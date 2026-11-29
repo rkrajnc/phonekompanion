@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sun Nov 29 07:50:06 UTC 2026 - Rok Krajnc <rok.krajnc@gmail.com>
+
+- Update to version 0.2.1:
+  * --apps, and the tray menu's Open App, open the apps also when
+    the window starts, instead of staying on the phone's page
+  * The call and mirroring settings fit their page, instead of
+    their texts and fields being cut off at the right edge
+
+-------------------------------------------------------------------
 Sat Nov 28 23:13:17 UTC 2026 - Rok Krajnc <rok.krajnc@gmail.com>
 
 - Update to version 0.2.0:
