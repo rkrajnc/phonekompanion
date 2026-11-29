@@ -64,7 +64,9 @@ Kirigami.ScrollablePage {
         if (name === "messages") {
             return phone.messagesAvailable;
         } else if (name === "apps") {
-            return ready;
+            // Not ready, which is still the old value in scrcpy's onStatusChanged, so --apps
+            // would drop the apps there as if they could not open
+            return scrcpy.available && !scrcpy.unavailableReason;
         }
         return true;
     }
