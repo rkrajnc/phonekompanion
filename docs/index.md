@@ -136,6 +136,8 @@ copy files to and from the phone. This is KDE Connect's "Browse this device": KD
 the storage over SFTP, so it works whenever KDE Connect reaches the phone, without Wireless
 debugging.
 
+![The phone's storage in Dolphin](images/files.png)
+
 It needs the **Filesystem expose** plugin turned on for the computer in the KDE Connect app on the
 phone, which asks for access to the phone's files the first time. Until then, **Browse Files** says
 it needs the plugin.
