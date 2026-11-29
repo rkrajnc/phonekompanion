@@ -144,6 +144,8 @@ Q_SIGNALS:
     Q_SCRIPTABLE void launchersChanged();
 
 private:
+    // Looks for the tools again, then as unavailableReason()
+    QString checkReady();
     QVariant setting(const QString &key) const;
     /**
      * Returns whether the device changed

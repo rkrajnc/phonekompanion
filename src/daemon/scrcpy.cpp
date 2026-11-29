@@ -42,12 +42,18 @@
 
 namespace
 {
-// The last "ERROR: " line of scrcpy's output, e.g. when the phone went away
+// The last "ERROR: " line of scrcpy's output, e.g. when the phone went away; for a server of
+// another version, the server's own error, as scrcpy's says only "Server connection failed"
 QString scrcpyError(const QStringList &lines)
 {
+    static const QRegularExpression serverVersion(QStringLiteral("^\\[server\\] ERROR: The server version \\((.+)\\) does not match the client \\((.+)\\)"));
     QString error;
     for (const QString &line : lines) {
-        if (line.startsWith(QLatin1String("ERROR: "))) {
+        if (const QRegularExpressionMatch match = serverVersion.match(line); match.hasMatch()) {
+            return i18n("scrcpy-server %1 does not match scrcpy %2. Install scrcpy-server %2, on openSUSE with \"sudo scrcpy-update-server\".",
+                        match.captured(1),
+                        match.captured(2));
+        } else if (line.startsWith(QLatin1String("ERROR: "))) {
             error = line.mid(7);
         }
     }
@@ -394,7 +400,10 @@ void Scrcpy::pollQrPairing()
 
 QString Scrcpy::unavailableReason() const
 {
-    if (!m_adb->missingTools().isEmpty()) {
+    if (!m_adb->mismatchedScrcpyVersion().isEmpty() && m_adb->missingTools() == QStringList{QStringLiteral("scrcpy-server")}) {
+        return i18n("scrcpy-server does not match scrcpy %1. Install scrcpy-server %1, on openSUSE with \"sudo scrcpy-update-server\".",
+                    m_adb->mismatchedScrcpyVersion());
+    } else if (!m_adb->missingTools().isEmpty()) {
         return i18n(
             "Not installed: %1. Install scrcpy and adb (android-tools). Some distributions install scrcpy-server separately, on openSUSE with \"sudo "
             "scrcpy-update-server\".",
@@ -418,7 +427,7 @@ QStringList Scrcpy::scrcpyArguments() const
 
 QString Scrcpy::mirrorScreen()
 {
-    const QString reason = unavailableReason();
+    const QString reason = checkReady();
     if (!reason.isEmpty()) {
         return reason;
     }
@@ -433,7 +442,7 @@ QString Scrcpy::mirrorScreen()
 QString Scrcpy::openApp(const QString &package)
 {
     static const QRegularExpression packagePattern(QRegularExpression::anchoredPattern(QStringLiteral("[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+")));
-    const QString reason = unavailableReason();
+    const QString reason = checkReady();
     if (!reason.isEmpty()) {
         return reason;
     } else if (!packagePattern.match(package).hasMatch()) {
@@ -467,7 +476,7 @@ QString Scrcpy::openApp(const QString &package)
 
 QString Scrcpy::showCamera(const QString &facing)
 {
-    const QString reason = unavailableReason();
+    const QString reason = checkReady();
     if (!reason.isEmpty()) {
         return reason;
     }
@@ -513,7 +522,7 @@ QString Scrcpy::startWebcam(const QString &facing)
     if (findWebcam()) {
         Q_EMIT statusChanged();
     }
-    const QString reason = unavailableReason();
+    const QString reason = checkReady();
     const QString chosen = cameraFacing(facing);
     if (!reason.isEmpty()) {
         return reason;
@@ -553,6 +562,8 @@ QString Scrcpy::startWebcam(const QString &facing)
         if (exitStatus == QProcess::NormalExit && exitCode == 0) {
             return;
         }
+        // E.g. scrcpy was updated without its server meanwhile, which the status then tells
+        m_adb->findTools();
         const QString error = scrcpyError(lines);
         m_phone->notifyError(error.isEmpty() ? i18n("The phone webcam stopped unexpectedly.") : i18n("The phone webcam stopped: %1", error));
     });
@@ -603,6 +614,8 @@ void Scrcpy::startWindow(const QString &key, const QString &title, const QString
         if (exitStatus == QProcess::NormalExit && exitCode == 0) {
             return;
         }
+        // E.g. scrcpy was updated without its server meanwhile, which the status then tells
+        m_adb->findTools();
         const QString error = scrcpyError(lines);
         m_phone->notifyError(error.isEmpty() ? i18n("Stopped unexpectedly.") : i18n("Stopped: %1", error), title);
     });
@@ -772,7 +785,7 @@ QString Scrcpy::writeLauncher(const QString &package)
 
 QString Scrcpy::refreshApps()
 {
-    const QString reason = unavailableReason();
+    const QString reason = checkReady();
     if (m_appsRequest || !reason.isEmpty()) {
         return reason;
     }
@@ -826,6 +839,13 @@ QString Scrcpy::refreshApps()
 void Scrcpy::findTools()
 {
     m_adb->findTools();
+}
+
+QString Scrcpy::checkReady()
+{
+    // E.g. scrcpy or its server updated since they were last looked at
+    m_adb->findTools();
+    return unavailableReason();
 }
 
 QStringList Scrcpy::missingTools() const

@@ -138,10 +138,10 @@ sudo cmake --install build
 ```
 
 Build dependencies: extra-cmake-modules; Qt 6 Core, DBus, Gui, Network, Qml, Quick and Widgets;
-KDE Frameworks Config, CoreAddons, DBusAddons, I18n, Notifications, People, StatusNotifierItem
-and WindowSystem. Optional: libphonenumber (matches caller numbers to contacts in any format) and
-PulseAudioQt (microphone mute). The window needs the QML modules of Kirigami, Kirigami Addons,
-Prison and Qt Multimedia.
+KDE Frameworks Archive, Config, CoreAddons, DBusAddons, I18n, Notifications, People,
+StatusNotifierItem and WindowSystem. Optional: libphonenumber (matches caller numbers to contacts in
+any format) and PulseAudioQt (microphone mute). The window needs the QML modules of Kirigami,
+Kirigami Addons, Prison and Qt Multimedia.
 
 To install for your user only, without root, use `-DCMAKE_INSTALL_PREFIX=$HOME/.local
 -DKDE_INSTALL_AUTOSTARTDIR=$HOME/.config/autostart`.

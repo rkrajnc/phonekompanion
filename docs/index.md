@@ -284,6 +284,11 @@ each other. Guest Wi-Fi networks often don't.
 **Mirroring says scrcpy or adb is not installed.**
 Install `scrcpy` and `android-tools`. On openSUSE, also run `sudo scrcpy-update-server` once.
 
+**Mirroring says scrcpy-server does not match scrcpy.**
+scrcpy and the scrcpy-server it starts on the phone must be the same version. Where the server is
+installed separately, it stays at the old version when scrcpy is updated. On openSUSE, run
+`sudo scrcpy-update-server` after each scrcpy update.
+
 **Browse Files says it needs the Filesystem expose plugin, or opening the files fails.**
 In the KDE Connect app on the phone, open the computer's plugin settings, turn on **Filesystem
 expose** and allow access to the files. On the computer, the **Filesystem expose** plugin must also

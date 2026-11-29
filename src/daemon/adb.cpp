@@ -6,9 +6,11 @@
 
 #include "adb.h"
 
+#include <KZip>
 #include <QDir>
 #include <QFileInfo>
 #include <QProcess>
+#include <QRegularExpression>
 #include <QStandardPaths>
 #include <QTimer>
 
@@ -34,8 +36,10 @@ void Adb::findTools()
     const QString adb = m_adb;
     const QString scrcpy = m_scrcpy;
     const QStringList missingTools = m_missingTools;
+    const QString mismatchedScrcpyVersion = m_mismatchedScrcpyVersion;
 
     m_missingTools.clear();
+    m_mismatchedScrcpyVersion.clear();
     m_scrcpy = QStandardPaths::findExecutable(QStringLiteral("scrcpy"));
     // Release archives keep adb and scrcpy-server next to scrcpy, packages the server in share/scrcpy
     const QDir scrcpyDir = QFileInfo(QFileInfo(m_scrcpy).canonicalFilePath()).dir();
@@ -57,15 +61,21 @@ void Adb::findTools()
         if (serverPaths.constFirst().isEmpty()) {
             serverPaths = {scrcpyDir.filePath(QStringLiteral("../share/scrcpy/scrcpy-server")), scrcpyDir.filePath(QStringLiteral("scrcpy-server"))};
         }
-        if (std::none_of(serverPaths.cbegin(), serverPaths.cend(), [](const QString &path) {
-                return QFileInfo::exists(path);
-            })) {
+        const auto server = std::find_if(serverPaths.cbegin(), serverPaths.cend(), [](const QString &path) {
+            return QFileInfo::exists(path);
+        });
+        if (server == serverPaths.cend()) {
             m_missingTools.append(QStringLiteral("scrcpy-server"));
+        } else if (const QString version = scrcpyVersion(); !version.isEmpty() && !serverMatches(*server, version)) {
+            // scrcpy stops with "Server connection failed" when the server on the phone is of another
+            // version, e.g. where the server is installed separately and scrcpy was updated
+            m_missingTools.append(QStringLiteral("scrcpy-server"));
+            m_mismatchedScrcpyVersion = version;
         }
     }
 
-    if (m_adb != adb || m_scrcpy != scrcpy || m_missingTools != missingTools) {
-        qCDebug(PHONEKOMPANIOND) << "adb" << m_adb << "scrcpy" << m_scrcpy << "missing" << m_missingTools;
+    if (m_adb != adb || m_scrcpy != scrcpy || m_missingTools != missingTools || m_mismatchedScrcpyVersion != mismatchedScrcpyVersion) {
+        qCDebug(PHONEKOMPANIOND) << "adb" << m_adb << "scrcpy" << m_scrcpy << "missing" << m_missingTools << "mismatched with" << m_mismatchedScrcpyVersion;
         Q_EMIT toolsChanged();
     }
     // Two adb versions stop each other's server
@@ -90,6 +100,60 @@ QString Adb::scrcpy() const
 QStringList Adb::missingTools() const
 {
     return m_missingTools;
+}
+
+QString Adb::mismatchedScrcpyVersion() const
+{
+    return m_mismatchedScrcpyVersion;
+}
+
+QString Adb::scrcpyVersion()
+{
+    const QDateTime modified = QFileInfo(m_scrcpy).lastModified();
+    if (m_scrcpyVersionOf == m_scrcpy && m_scrcpyVersionTime == modified) {
+        return m_scrcpyVersion;
+    }
+    m_scrcpyVersionOf = m_scrcpy;
+    m_scrcpyVersionTime = modified;
+    m_scrcpyVersion.clear();
+
+    // "scrcpy 5.0.1 <https://github.com/Genymobile/scrcpy>", first; it does not touch the phone
+    QProcess process;
+    process.start(m_scrcpy, {QStringLiteral("--version")});
+    if (!process.waitForFinished(3000)) {
+        process.kill();
+        process.waitForFinished();
+        return m_scrcpyVersion;
+    }
+    static const QRegularExpression versionLine(QStringLiteral("^scrcpy (\\S+)"), QRegularExpression::MultilineOption);
+    m_scrcpyVersion = versionLine.match(QString::fromUtf8(process.readAllStandardOutput())).captured(1);
+    return m_scrcpyVersion;
+}
+
+bool Adb::serverMatches(const QString &path, const QString &version)
+{
+    const QDateTime modified = QFileInfo(path).lastModified();
+    if (m_checkedServer == path && m_checkedServerTime == modified && m_checkedServerVersion == version) {
+        return m_checkedServerMatches;
+    }
+    m_checkedServer = path;
+    m_checkedServerTime = modified;
+    m_checkedServerVersion = version;
+    m_checkedServerMatches = true;
+
+    // The server is an APK whose classes.dex holds its version as a string, in the dex's string
+    // data: the length, the characters and a terminating zero
+    KZip zip(path);
+    if (!zip.open(QIODevice::ReadOnly)) {
+        return m_checkedServerMatches;
+    }
+    const KArchiveFile *dex = zip.directory()->file(QStringLiteral("classes.dex"));
+    const QByteArray latin1 = version.toLatin1();
+    if (dex && latin1.size() < 128) {
+        const QByteArray entry = char(latin1.size()) + latin1 + '\0';
+        m_checkedServerMatches = dex->data().contains(entry);
+    }
+    return m_checkedServerMatches;
 }
 
 QStringList Adb::devices() const

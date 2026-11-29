@@ -40,6 +40,7 @@ target_link_libraries(phonekompaniond PRIVATE
     Qt::DBus
     Qt::Network
     Qt::Widgets
+    KF6::Archive
     KF6::ConfigCore
     KF6::CoreAddons
     KF6::DBusAddons
